@@ -69,6 +69,7 @@ header .btn{min-height:46px;padding:0 24px;font-size:15px}
 #peek img{max-height:240px;filter:drop-shadow(0 20px 16px rgb(50 5 20/.4))}
 .sw{margin-top:clamp(70px,9vw,130px)}
 .sw .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,30px);padding-block:20px 70px}
+.sw .g a:nth-child(4n+1):last-child{grid-column:1/-1}.sw .g a:nth-child(4n+1):last-child img{aspect-ratio:3.6}
 .sw a{text-decoration:none;display:block;font-weight:700;will-change:transform}
 .sw .ph{overflow:hidden;border-radius:26px;margin-bottom:12px}
 .sw img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -83,6 +84,7 @@ header .btn{min-height:46px;padding:0 24px;font-size:15px}
 .tr .im{height:54vh;display:flex;align-items:end;justify-content:center;will-change:transform;transform-origin:50% 100%}
 .tr img{max-height:100%;max-width:100%;width:auto;filter:drop-shadow(0 26px 20px rgb(0 0 0/.32))}
 .tr b{display:block;font-size:clamp(22px,2.3vw,36px);line-height:1.2;font-weight:800;margin-top:22px}
+.tr .sq img{border-radius:28px;max-height:min(100%,30vw);aspect-ratio:1;object-fit:cover}.tr u{text-decoration:none;font-size:.5em;background:var(--deep);color:var(--ivory);border-radius:99px;padding:.25em .8em;vertical-align:middle;white-space:nowrap}
 .tr small{display:block;font-size:15px;min-height:26px}
 .tr em{font-style:normal;font-weight:800;font-size:20px}
 
@@ -104,7 +106,7 @@ header .btn{min-height:46px;padding:0 24px;font-size:15px}
 .ly.has{grid-template-rows:auto auto;row-gap:26px}.ly.has>div:first-child{align-self:end}.ly.has .card{grid-column:2;grid-row:1/3}
 .rays,.bk,.b4{display:none}
 .gear{background:var(--yel);color:var(--deep);padding-block:clamp(90px,12vw,170px) 0;overflow:hidden}
-.gear .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,30px);align-items:end;margin-top:50px}
+.gear .r{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:clamp(10px,2vw,30px);align-items:end;margin-top:50px}
 .gear a{text-decoration:none;text-align:center;font-weight:700;line-height:1.45;display:block}
 .gear .o{height:clamp(300px,34vw,500px);display:flex;align-items:end;justify-content:center;will-change:transform}
 .gear img{max-height:94%;width:auto;filter:drop-shadow(0 24px 18px rgb(80 40 0/.35));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
@@ -150,6 +152,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pad
  .giant svg{width:94vw;margin-top:-34vh}
  .hi .w{flex-direction:column;align-items:center;text-align:center}
  .info .w{align-items:end}.info p{font-size:16px;line-height:1.5;max-width:14em}.info .pr{font-size:clamp(48px,15vw,84px)}.info .pr small{font-size:16px}.info .w>div{flex:1}.dots{inset-inline-start:2px}
+ .sw .g a:nth-child(odd):last-child{grid-column:1/-1}.sw .g a:nth-child(odd):last-child img{aspect-ratio:1.7}.tr .sq img{max-height:min(100%,62vw)}
  .menu{padding-block:104px 60px}.cols a{padding:14px 0;font-size:18px}.pc{flex-direction:column;gap:0}.sw .g{gap:26px 14px}.sw .ph{border-radius:20px;margin-bottom:10px}
  .cols{grid-template-columns:minmax(0,1fr);gap:46px}
  .sw .g{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -4082,6 +4085,7 @@ const $=i=>document.getElementById(i),root=document.documentElement;root.classLi
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),seg=(x,a,b)=>cl((x-a)/(b-a));
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,t)=>{a=hex(a);b=hex(b);return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],t)))})`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pic=k=>IMG[k]||esc(k);
 const link=h=>`href="https://munfared.com/products/${encodeURIComponent(h)}" target="_blank" rel="noopener"`;
 
 /* العرض الرئيسي: كل مشروب بلونه وكوبه */
@@ -4098,16 +4102,18 @@ $('dots').innerHTML=D.map((d,i)=>`<button type="button" data-i="${i}" aria-label
 const words=[...$('words').children],infos=[...$('infos').children],dots=[...$('dots').children];
 
 /* المنيو */
-const M=[
+let M=[
  ['قهوة بالحليب',[['سبانش لاتيه',23,'spanish-latte','35CFCBE14B404B'],['كراميل لاتيه',23,'caramel-latte','35CFCBE14B404B'],['كابتشينو',23,'cappuccino-latte','35CFCBE14B404B'],['فلات وايت',23,'iced-latte','35CFCBE14B404B'],['كورتادو حار',23,'black-coffee-1','6B64FC72177747'],['سبانش كورتادو',25,'spanish-cortado','6B64FC72177747'],['ديرتي إسبريسو',25,'dirty-espresso-1','IMG1648'],['ديرتي إسبريسو كبير',28,'dirty-espresso-copy','IMG1648']]],
  ['سوداء ومقطرة',[['إسبريسو',12,'iced-black-coffee','965CBF33A3144B'],['قهوة اليوم',16,'iced-قهوة-اليوم','5BED6A54D8584C'],['قهوة سوداء',19,'black-coffee','5BED6A54D8584C'],['V60 عادي',21,'nitro-cold-brew','4D4F46D4C7FD44'],['V60 فواكه',25,'v60-filter-coffee-fruity','4D4F46D4C7FD44'],['V60 ياباني',43,'japan-v60','5BED6A54D8584C']]],
  ['منعشة وشتوية',[['كركديه',25,'hibiscus','238E6C3EA13F4B'],['ديرتي كركديه',28,'dirty-hibiscus','55A44D735BF64E'],['جيلي بلند',16,'jelly-blend','49A23336140640'],['سموذي أساي',29,'acai-smoothie','71f5f044f49541'],['هوت شوكلت',22,'hot-chocolate','IMG_3485']]]];
-$('cols').innerHTML=M.map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(([a,p,h,k])=>`<li><a ${link(h)} data-k="${k}">${a}<span>${p} <i>درهم</i></span></a></li>`).join('')}</ul></div>`).join('');
-const sweets=[['كيكة ماتيلدا',25,'matilda-cake-1'],['كيكة الليمون',25,'matilda-cake'],['تيراميسو رافايلو',25,'raffaello-tiramisu'],['سويس رول',25,'swiss-roll'],['سينامون رول',25,'cinnamon-rolls'],['بودينغ العسل',25,'honey-pudding'],['تيراميسو سولتد كراميل',25,'salted-caramel-tiramisu'],['كيكة كندر',25,'kinder-cake']];
-$('sweets').innerHTML=sweets.map(([a,p,h],i)=>`<a ${link(h)}><div class="ph"><img src="${IMG['cake'+i]}" alt=""></div><span class="pc">${a}<b>${p} <i>درهم</i></b></span></a>`).join('');
+const drawMenu=()=>$('cols').innerHTML=M.map(([t,l])=>!l.length?'':`<div><h3>${t}</h3><ul>${l.map(([a,p,h,k])=>`<li><a ${link(h)} data-k="${esc(k)}">${esc(a)}<span>${p} <i>درهم</i></span></a></li>`).join('')}</ul></div>`).join('');
+drawMenu();
+let sweets=[['كيكة ماتيلدا',25,'matilda-cake-1'],['كيكة الليمون',25,'matilda-cake'],['تيراميسو رافايلو',25,'raffaello-tiramisu'],['سويس رول',25,'swiss-roll'],['سينامون رول',25,'cinnamon-rolls'],['بودينغ العسل',25,'honey-pudding'],['تيراميسو سولتد كراميل',25,'salted-caramel-tiramisu'],['كيكة كندر',25,'kinder-cake']].map((x,i)=>[...x,'cake'+i]);
+const drawSweets=()=>$('sweets').innerHTML=sweets.map(([a,p,h,k])=>`<a ${link(h)}><div class="ph"><img src="${pic(k)}" alt=""></div><span class="pc">${esc(a)}<b>${p} <i>درهم</i></b></span></a>`).join('');
 
 /* المحاصيل: الاسم، الوصف، السعر، الرابط، الصورة، لون الخلفية */
-const BE=[["توتي فروتي","200 غرام، من The Summer",85,"tutti-fruiti-200g","ffebc57c54df41","#d8ea20"],
+drawSweets();
+let BE=[["توتي فروتي","200 غرام، من The Summer",85,"tutti-fruiti-200g","ffebc57c54df41","#d8ea20"],
  ["سليبي هيد","250 غرام، من The Summer",75,"sleepyhead-250g","0579f440450848","#7f9cff"],
  ["مستر رم رايسن","من The Summer",80,"mr-rum-raisin-مستر-رم-رايسن","546b7b5211c44f","#c98bf2"],
  ["سيجاريت كراميل","شوكولاتة داكنة وكراميل، من Graph",120,"caramel-كراميل","6532a9a28ab648","#f08a3c"],
@@ -4119,22 +4125,25 @@ const BE=[["توتي فروتي","200 غرام، من The Summer",85,"tutti-frui
  ["كاتوبيا بلند","توت أزرق وتشيز كيك وحلوى، من SIAS",70,"cattopia-blend-كاتوبيا-بلند","ee97c5e60a8c40","#b9a5f5"],
  ["سولتد كراميل","خلطة البيت، كولومبيا والبرازيل وإثيوبيا",90,"salted-caramel","c9f9cd2561e048","#e9dccb"],
  ["دونات","من مزارع نان في تايلند",70,"doughnut-flavour","cb6c91d158ba4a","#ffa9b7"],
- ["بيتش سوتشو","من Monster، والعبوة 200 غرام بـ60 درهم",90,"peach-sochu","014c1689c51040","#5fc9a9"],
+ ["بيتش سوتشو","من Monster",90,"peach-sochu","014c1689c51040","#5fc9a9"],
  ["أوسم بيري","من Factory",80,"awesome-berry","19ee461a3b7b4f","#ffd23c"],
  ["تشوكي تشوكي","شوكولاتة وكاكاو ولوز، من SIAS",60,"chocky-chocky","0b4cdf64400f4f","#d99a6c"],
  ["بيري قو راوند","فراولة وبرتقال وتوت، من SIAS",60,"berry-go-round","2C864E58D9084E","#ff9b8f"],
+ ["بيتش سوتشو 200 غرام","من Monster",60,"peach-sochu-200g","014c1689c51040","#ffc9a3"],
  ["شيانغ ماي، ليكا إستيت","زهور بيضاء وبرتقال وشاي أسود، من The Baristro",67,"chiang-mai-lica-estate-honey-شيانغ-ماي","cfd3142918024c","#ffb35c"],
  ["إثيوبيا سيدامو دايي بنسا","توفي وزهور ومشمش وإيرل غراي، من SIAS",60,"ethiopia-sidamon-daye-bensa","35c33ee0260e44","#ffcf8a"],
  ["أظرف تيراميسو كرايسس","من Factory",50,"tiramisu-crisis-drip-bag","F455494055EA4B","#6f8fe8"],
  ["أظرف روكي رود","من Factory",50,"rocky-road-drip-bag","CC4888FFB2664A","#ff9d1e"],
  ["أظرف أوسم بيري","من Factory",50,"awesome-berry-drip-bag","4080641E465C44","#ffdb3a"],
  ["أظرف أدهم كولومبيا","من Black Knight",55,"adham-colombia-decaf-drip-bag-ادهم-كولومبيا-ديكاف","c27e681ec12e42","#fff04a"],
- ["أظرف سلسلة تايلند","خمس مناطق، من The Baristro",45,"thailand-series-drip-bag-تايلند-سيرز","0a3b5dbc4b8849","#e2cfa6"]];
-$('tr').innerHTML=BE.map(([a,t,p,h,k])=>`<a ${link(h)}><div class="im"><img src="${IMG[k]}" alt=""></div><b>${a}</b><small>${t}</small><em>${p} درهم</em></a>`).join('');
-const bags=[...$('tr').children],bim=bags.map(b=>b.firstElementChild);
+ ["أظرف سلسلة تايلند","خمس مناطق، من The Baristro",45,"thailand-series-drip-bag-تايلند-سيرز","0a3b5dbc4b8849","#e2cfa6"]];let bags,bim;
+const drawBeans=()=>{$('tr').innerHTML=BE.map(([a,t,p,h,k,c,nw])=>`<a ${link(h)}><div class="im${IMG[k]?'':' sq'}"><img src="${pic(k)}" alt=""></div><b>${esc(a)}${nw?' <u>جديد</u>':''}</b><small>${esc(t)}</small><em>${p} درهم</em></a>`).join('');
+bags=[...$('tr').children];bim=bags.map(b=>b.firstElementChild)};
+drawBeans();
 
-const G=[['تمبلر عنابي',163,'munfared-tumbler-burgundy','472A22C0B4F34B'],['تمبلر عاجي',163,'munfared-tumbler-ivory','994A8CEF2B7C47'],['صندوق المشاركة',100,'munfared-sharing-box-صندوق-المشاركة','2e593b2e085a4e'],['تمبلر شوكولاتة',163,'munfared-tumbler-dark-chocolate','B5E1A24199F044'],['تمبلر رمادي',163,'munfared-tumbler','934F0CF20DAE44']];
-$('gr').innerHTML=G.map(([a,p,h,k])=>`<a ${link(h)}>${a}<br>${p} درهم<div class="o"><img src="${IMG[k]}" alt=""></div></a>`).join('');
+let G=[['تمبلر عنابي',163,'munfared-tumbler-burgundy','472A22C0B4F34B'],['تمبلر عاجي',163,'munfared-tumbler-ivory','994A8CEF2B7C47'],['صندوق المشاركة',100,'munfared-sharing-box-صندوق-المشاركة','2e593b2e085a4e'],['تمبلر شوكولاتة',163,'munfared-tumbler-dark-chocolate','B5E1A24199F044'],['تمبلر رمادي',163,'munfared-tumbler','934F0CF20DAE44']];
+const drawGear=()=>{$('gr').style.setProperty('--n',G.length);$('gr').innerHTML=G.map(([a,p,h,k])=>`<a ${link(h)}>${esc(a)}<br>${p} درهم<div class="o"><img src="${pic(k)}" alt=""></div></a>`).join('')};
+drawGear();
 $('b4i').src=IMG.lid;$('bk').innerHTML=('<img src="'+IMG.lid+'" alt="">').repeat(4);
 $('st').innerHTML='<div><img class="e" src="'+IMG.open+'" alt=""><img class="f" src="'+IMG.lid+'" alt=""></div>'.repeat(1);
 $('st').innerHTML=$('st').innerHTML.repeat(4);
@@ -4154,13 +4163,13 @@ size();addEventListener('resize',size);document.fonts?.ready.then(size);
 const P=i=>cl((sy-T[i][0])/(T[i][1]-vh)),near=i=>sy+vh>T[i][0]-200&&sy<T[i][0]+T[i][1]+200;
 const thru=i=>(sy+vh-T[i][0])/(T[i][1]+vh);
 addEventListener('pointermove',e=>{mx=e.clientX/vw-.5;my=e.clientY/vh-.5;if(e.pointerType=='mouse')$('peek').style.transform=`translate(${e.clientX-95}px,${e.clientY-262}px) rotate(${px*14}deg)`});
-$('cols').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(e.pointerType!='mouse')return;$('peek').style.opacity=a?1:0;if(a)$('peek').innerHTML=`<img src="${IMG[a.dataset.k]}" alt="">`});
+$('cols').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(e.pointerType!='mouse')return;$('peek').style.opacity=a?1:0;if(a)$('peek').innerHTML=`<img src="${pic(a.dataset.k)}" alt="">`});
 $('cols').addEventListener('pointerleave',()=>$('peek').style.opacity=0);
 const go=(y,s)=>scrollTo({top:y,behavior:calm||s?'auto':'smooth'});
 const HERO=.13,drinkY=i=>T.show[0]+(HERO+(i+.5)*(1-HERO)/n)*(T.show[1]-vh);
 $('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(drinkY(+b.dataset.i))});
 infos.forEach((x,i)=>x.addEventListener('focusin',()=>{if(x.matches(':has(:focus-visible)'))go(drinkY(i),1)}));
-bags.forEach((b,i)=>b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))go(T.beans[0]+i/(BE.length-1)*(T.beans[1]-vh),1)}));
+$('tr').addEventListener('focusin',e=>{const i=bags.indexOf(e.target);if(i>=0&&e.target.matches(':focus-visible'))go(T.beans[0]+i/Math.max(1,BE.length-1)*(T.beans[1]-vh),1)});
 const menu=o=>{$('nv').classList.toggle('on',o);$('mb').setAttribute('aria-expanded',o)};$('mb').addEventListener('click',e=>{e.stopPropagation();menu(!$('nv').classList.contains('on'))});
 document.addEventListener('click',e=>{menu(false);const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();size();const i=a.getAttribute('href').slice(1);go(T[i][0]+(i=='loyal'?vh*.35:0))});
 const rv=[...document.querySelectorAll('.rv')];
@@ -4192,8 +4201,8 @@ const frame=now=>{
  }
  if(near('menu')){const c=[...$('sweets').children],k=thru('sweets')-.5,m=small?2:4;c.forEach((a,i)=>a.style.transform=calm?'':`translateY(${k*(i%m%2?-90:50)}px)`)}
  if(near('beans')){
-  const p=P('beans'),x=p*(BE.length-1),i=Math.min(BE.length-2,Math.floor(x)),f=ease(seg(x-i,.25,.75));
-  $('tr').style.transform=`translate3d(${p*trav*(en?-1:1)}px,0,0)`;const s=$('beans').firstElementChild.style;s.background=blend(BE[i][5],BE[i+1][5],f);
+  const p=P('beans'),x=p*(BE.length-1),i=Math.max(0,Math.min(BE.length-2,Math.floor(x))),f=ease(seg(x-i,.25,.75));
+  $('tr').style.transform=`translate3d(${p*trav*(en?-1:1)}px,0,0)`;const s=$('beans').firstElementChild.style;s.background=blend(BE[i][5],(BE[i+1]||BE[i])[5],f);
   bim.forEach((b,k)=>{const d=Math.abs(k-x);if(d<3)b.style.transform=`scale(${mix(1,.66,cl(d))}) rotate(${(k-x)*-5+vel*-9}deg)`});
   $('cnt2').textContent=Math.round(x)+1+' / '+BE.length}
  if(near('loyal')){
@@ -4320,7 +4329,7 @@ const EN={"كوفي منفرد":"Munfared Coffee",
 "دونات":"Doughnut",
 "من مزارع نان في تايلند":"From farms in Nan, Thailand",
 "بيتش سوتشو":"Peach Sochu",
-"من Monster، والعبوة 200 غرام بـ60 درهم":"By Monster, 200 g pack for 60 AED",
+"بيتش سوتشو 200 غرام":"Peach Sochu 200 g","كوكيز":"Cookies","جديد":"New","خالص الحين":"Sold out",
 "أوسم بيري":"Awesome Berry",
 "تشوكي تشوكي":"Chocky Chocky",
 "شوكولاتة وكاكاو ولوز، من SIAS":"Chocolate, cacao and almond, by SIAS",
@@ -4336,10 +4345,10 @@ const EN={"كوفي منفرد":"Munfared Coffee",
 "أظرف أدهم كولومبيا":"Adham Colombia Drip Bags",
 "أظرف سلسلة تايلند":"Thailand Series Drip Bags",
 "خمس مناطق، من The Baristro":"Five regions, by The Baristro"};
-const AR=/[\u0600-\u06FF]/,tr=s=>EN[s]||s.replace(/^من (?=[A-Z])/,'By ').replace(/درهم/g,'AED').replace(/^(.+)، (\d+ AED)$/,(_,a,b)=>(EN[a]||a)+', '+b);
-const TX=[];{const w=document.createTreeWalker(document.body,4);for(let x;x=w.nextNode();)if(AR.test(x.data)&&!x.parentElement.closest('script,#now')){const s=x.data.trim(),a=x.data;TX.push([v=>x.data=v,a,a.replace(s,()=>tr(s))])}
- for(const e of document.querySelectorAll('[aria-label],[alt]'))for(const k of['aria-label','alt']){const a=e.getAttribute(k);if(a&&AR.test(a))TX.push([v=>e.setAttribute(k,v),a,tr(a)])}
- const d=document.querySelector('meta[name=description]');TX.push([v=>d.content=v,d.content,'Munfared Coffee in Al Zubarah, Khor Fakkan. Drinks, coffee beans, loyalty card and opening hours.'],[v=>document.title=v,'كوفي منفرد','Munfared Coffee'])}
+const AR=/[\u0600-\u06FF]/,tr=s=>EN[s]||s.replace(/^من (?=[A-Z])/,'By ').replace(/درهم/g,'AED').replace(/^(.+)، (\d[\d.]* AED|خالص الحين)$/,(_,a,b)=>(EN[a]||a)+', '+(EN[b]||b));
+let TX=[];const scan=o=>{const w=document.createTreeWalker(o,4);for(let x;x=w.nextNode();)if(AR.test(x.data)&&!x.parentElement.closest('script,#now')){const s=x.data.trim(),a=x.data;TX.push([v=>x.data=v,a,a.replace(s,()=>tr(s)),x])}
+ for(const e of o.querySelectorAll('[aria-label],[alt]'))for(const k of['aria-label','alt']){const a=e.getAttribute(k);if(a&&AR.test(a))TX.push([v=>e.setAttribute(k,v),a,tr(a),e])}};
+scan(document.body);{ const d=document.querySelector('meta[name=description]');TX.push([v=>d.content=v,d.content,'Munfared Coffee in Al Zubarah, Khor Fakkan. Drinks, coffee beans, loyalty card and opening hours.'],[v=>document.title=v,'كوفي منفرد','Munfared Coffee'])}
 const setLang=(e,keep)=>{
  /* نفس مكان الزائر في الصفحة قبل التبديل وبعده */
  let at=null;if(keep)for(const s of document.querySelectorAll('main>section')){const r=s.getBoundingClientRect();if(r.top<=vh/2&&r.bottom>vh/2)at=[s,(vh/2-r.top)/r.height]}
@@ -4349,6 +4358,42 @@ const setLang=(e,keep)=>{
  if(keep)try{const u=new URL(location.href);e?u.searchParams.set('lang','en'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(_){}};
 $('lang').addEventListener('click',()=>setLang(!en,true));
 if(new URLSearchParams(location.search).get('lang')=='en')setLang(true);
+
+/* المتجر: الأسعار والمتوفر والأصناف الجديدة تنقرا من منتجات شوبيفاي نفسها.
+   محاصيل = مجموعة The Beans، ومشروبات = مجموعة Daily Dose (وأي منتج فيها عليه وسم Food ينحط مع الحلى). */
+const SHOP='https://munfared.com',KNOWN={cookies:["كوكيز","Cookies"]},NEW=14*864e5;
+const COLS=['#ffd23c','#8fe0ee','#ff9fb8','#d8ea20','#ffb35c','#b9a5f5','#7cc4f5','#5fc9a9'];
+/* العنوان في المتجر يكون «English (عربي)»، أو لغة وحدة */
+const naming=t=>{t=t.replace(/\ufffc/g,'').replace(/\s+/g,' ').trim();const m=t.match(/^(.*?)\s*\(([^()]*[\u0600-\u06FF][^()]*)\)$/);let e=m?m[1].trim():t,a=m?m[2].trim():t;
+ const g=e.match(/\s*\b(\d+)\s*(g|oz)\b/i);if(g)e=e.replace(g[0],'').trim();if(!m)a=e;if(a!==e&&AR.test(a))EN[a]=e;return{a,g}};
+const about=(g,v)=>{const by=v&&!/^munfared$/i.test(v),u=g&&(/oz/i.test(g[2])?['أونصة','oz']:['غرام','g']),a=[u&&g[1]+' '+u[0],by&&'من '+v].filter(Boolean).join('، ');if(a)EN[a]=[u&&g[1]+' '+u[1],by&&(u?'by ':'By ')+v].filter(Boolean).join(', ');return a};
+const same=(k,u)=>!IMG[k]||!u||/^cake\d$/.test(k)||u.split('/').pop().replace(/[^0-9A-Za-z]/g,'').includes(k);
+const apply=S=>{
+ for(const x of TX)if(x[3]&&$('infos').contains(x[3]))x[0](x[1]);
+ const all=new Map([...S.beans,...S.drinks,...S.items].map(x=>[x.h,x])),ok=h=>all.get(h)?.av,pr=h=>all.get(h).p;
+ if(S.beans.some(x=>x.av)){
+  const old=new Set(BE.map(b=>b[3])),cut=BE.filter(b=>ok(b[3])).map(b=>{const x=all.get(b[3]);return[b[0],b[1],x.p,b[3],same(b[4],x.i)?b[4]:x.i,b[5]]});
+  const add=S.beans.filter(x=>x.av&&!old.has(x.h)&&x.i).sort((a,b)=>b.d-a.d).map((x,i)=>{const{a,g}=naming(x.t);return[a,about(g,x.v),x.p,x.h,x.i,COLS[i%COLS.length],Date.now()-x.d<NEW]});
+  BE=[...add,...cut];drawBeans()}
+ if(S.drinks.some(x=>x.av)){
+  const old=new Set([...M.flatMap(m=>m[1].map(x=>x[2])),...G.map(g=>g[2]),...sweets.map(s=>s[2])]);
+  M=M.map(([t,l])=>[t,l.filter(x=>ok(x[2])).map(([a,,h,k])=>[a,pr(h),h,k])]);
+  sweets=sweets.filter(s=>ok(s[2])).map(([a,,h,k])=>[a,pr(h),h,k]);
+  for(const x of S.drinks)if(x.av&&!old.has(x.h)){const k=KNOWN[x.h],a=k?(EN[k[0]]=k[1],k[0]):naming(x.t).a,g=x.g.map(s=>s.toLowerCase());
+   if(g.includes('food')){if(x.i)sweets.push([a,x.p,x.h,x.i])}
+   else M[g.includes('milk-base')?0:/v60|coffee|espresso|brew|americano|قهوة/i.test(x.t)?1:2][1].push([a,x.p,x.h,x.i||'5BED6A54D8584C'])}
+  G=G.filter(g=>ok(g[2])).map(([a,,h,k])=>[a,pr(h),h,k]);
+  drawMenu();drawSweets();drawGear();
+  D.forEach((d,i)=>{const e=infos[i].querySelector('.pr'),o=ok(d.h);if(o)d.p=pr(d.h);e.innerHTML=o?`<span>${d.p}</span> <small>درهم</small>`:'<small>خالص الحين</small>';e.setAttribute('aria-label',d.n+(o?`، ${d.p} درهم`:'، خالص الحين'))})}
+ TX=TX.filter(x=>!x[3]||x[3].isConnected&&!$('infos').contains(x[3]));for(const i of['tr','cols','sweets','gr','infos'])scan($(i));
+ if(en)for(const[f,,b]of TX)f(b);size()};
+const num=c=>Math.round(c)/100;
+if(window.MUNFARED_STORE)try{const S=window.MUNFARED_STORE,f=x=>({...x,p:num(x.p),d:x.d*1e3});apply({beans:S.beans.map(f),drinks:S.drinks.map(f),items:S.items.map(f)})}catch(e){console.warn(e)}
+else{
+ const get=u=>fetch(SHOP+u,{signal:AbortSignal.timeout(9000)}),list=c=>get('/collections/'+c+'/products.json?limit=250').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>j.products.map(p=>{const v=p.variants.filter(v=>v.available),l=v.length?v:p.variants;return{h:p.handle,t:p.title,v:p.vendor,p:Math.min(...l.map(v=>+v.price)),av:!!v.length,i:p.images[0]?.src.replace(/^https:\/\/cdn\.shopify\.com\/s\/files\/[\d/]+\/files\//,SHOP+'/cdn/shop/files/')+'&width=900',g:p.tags,d:+new Date(p.published_at)}}).map(x=>/^undefined/.test(x.i)?{...x,i:''}:x));
+ const one=h=>get('/products/'+encodeURIComponent(h)+'.js').then(r=>r.status==404?{h,av:false}:r.ok?r.json().then(p=>({h,p:num(p.price),av:p.available})):Promise.reject(r.status));
+ const hs=[...sweets,...G].map(x=>x[2]);
+ Promise.all([list('the-beans'),list('daily-dose'),Promise.all(hs.map(one))]).then(([beans,drinks,items])=>apply({beans,drinks,items})).catch(e=>console.warn('store',e))}
 if(FILM){const v=document.querySelector('#film video');v.addEventListener('error',()=>{$('film').hidden=true;size()});
  /* يشتغل صامت لما يوصل له الزائر، ويوقف إذا طلع عنه */
  new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!calm)v.play().catch(()=>{})},{threshold:.35}).observe(v);
