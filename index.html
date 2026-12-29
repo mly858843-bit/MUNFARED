@@ -100,6 +100,9 @@ header .btn{min-height:46px;padding:0 24px;font-size:15px}
 .st div{position:relative;aspect-ratio:.7}.st img{position:absolute;bottom:0;width:100%}.st .e{opacity:.35}
 .rw{border-radius:18px;background:var(--yel);color:var(--deep);font-weight:900;font-size:24px;text-align:center;padding:12px;will-change:transform}
 
+.wal{display:inline-flex;align-items:center;gap:16px;justify-self:start;align-self:start;background:#0b0507;color:#fff;border-radius:18px;padding:12px 22px;text-decoration:none;line-height:1.3;min-height:68px;box-shadow:0 18px 30px -12px rgb(60 0 20/.6);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.wal[hidden]{display:none}.wal:hover{transform:translateY(-4px)}.wi{display:flex;gap:7px;flex:none}.wal svg{width:44px;display:block}.wal small{display:block;font-size:14px;opacity:.85}.wal b{font-size:20px;font-weight:700}
+.ly.has{grid-template-rows:auto auto;row-gap:26px}.ly.has>div:first-child{align-self:end}.ly.has .card{grid-column:2;grid-row:1/3}
+.rays,.bk,.b4{display:none}
 .gear{background:var(--yel);color:var(--deep);padding-block:clamp(90px,12vw,170px) 0;overflow:hidden}
 .gear .r{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,2vw,30px);align-items:end;margin-top:50px}
 .gear a{text-decoration:none;text-align:center;font-weight:700;line-height:1.45;display:block}
@@ -158,10 +161,19 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pad
  .end>.w,.film .w{grid-template-columns:minmax(0,1fr)}.film video{margin-inline:auto;height:auto;width:min(100%,46vh)}#host{height:min(46vh,420px);order:-1}.film .w,.end>.w{gap:26px}.film{padding-block:110px 80px}.end>.w{padding-block:96px 50px}.lk{gap:0 18px}.hr li{padding:10px 12px;font-size:16px}.end .btn,.film .btn{width:100%}
 }
 [dir=ltr] #cnt2{left:auto;right:clamp(16px,4vw,60px)}@media(max-width:900px){[dir=ltr] .hi h1{max-width:13em}#cnt2,[dir=ltr] #cnt2{left:16px;right:16px;top:calc(96px + min(15vw,100px));text-align:right}[dir=ltr] #cnt2{text-align:left}}
-@media(max-width:350px){header .btn{display:none}}
+@media(max-width:900px){.ly.has{grid-template-rows:none;row-gap:20px}.ly.has .card{grid-column:1;grid-row:auto}.wal{justify-self:stretch;justify-content:center}}
+@media(max-width:900px) and (max-height:720px){.ly.has{row-gap:12px}.wal{min-height:56px;padding-block:7px}.wal svg{width:36px}.wal small{font-size:13px}.wal b{font-size:18px}}
+@media(max-width:900px) and (orientation:portrait){
+ .rays{display:block;position:absolute;left:50%;top:54%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgb(110 10 45/.13) 0 7.5deg,transparent 0 15deg);will-change:transform}
+ .cntbig{display:none}.hh{position:relative}.hh h2{max-width:6.4em}
+ .b4{display:grid;place-items:center;position:absolute;inset-inline-end:0;bottom:2px;width:min(29vw,170px);aspect-ratio:.82}.b4 img{position:absolute;height:112%;width:auto;filter:drop-shadow(0 16px 12px rgb(60 0 20/.45));will-change:transform}.b4 b{position:relative;font-weight:900;font-size:min(36vw,212px);line-height:.8;color:var(--yel);text-shadow:0 .035em 0 #d98a00,0 .09em .1em rgb(60 0 20/.55);will-change:transform}
+ .bk{display:block;position:absolute;inset:0}.bk img{position:absolute;filter:drop-shadow(0 16px 12px rgb(60 0 20/.45));will-change:transform}
+ .bk img:nth-child(1){display:none}.bk img:nth-child(2){width:27vw;inset-inline-start:-5vw;bottom:-3vh}.bk img:nth-child(3){width:24vw;inset-inline-end:-4vw;bottom:1vh}.bk img:nth-child(4){width:19vw;left:41vw;bottom:-5vh}}
+@media(max-width:900px) and (max-height:720px) and (orientation:portrait){.bk{display:none}.b4{width:21vw;bottom:0}.b4 b{font-size:26vw}}
+@media(max-width:350px){.wal{gap:11px;padding-inline:12px}.wal svg{width:32px}header .btn{display:none}}
 @media(max-width:900px) and (max-height:720px){.info p{font-size:15px;line-height:1.4}.hi h1{font-size:22px}.ly{padding-top:66px;gap:16px}.ly h2{font-size:30px}.ly p{font-size:15px;line-height:1.45;margin-top:4px}.card{padding:18px}.st{margin-block:16px 14px}.rw{font-size:18px;padding:9px}.cntbig{visibility:hidden}.tr a{padding-bottom:20px}}
 @media(max-height:500px) and (orientation:landscape){.giant svg{width:min(56vw,120vh);margin-top:-12vh}.word{padding-bottom:0}.hi .w{flex-direction:row;align-items:end;text-align:start}.hi h1{font-size:20px;max-width:11em}.tr{padding-inline:33vw}.tr a{width:34vw}.tr .im{height:calc(100svh - 215px)}.tr b{margin-top:10px;font-size:20px}.tr small{min-height:0;font-size:14px}#beans h2{top:80px;font-size:32px}#cnt2,[dir=ltr] #cnt2{top:122px}
- .ly{grid-template-columns:minmax(0,1fr) 310px;padding-top:60px}.card{padding:16px}.card svg{width:90px}.card dd{font-size:24px}.st{margin-block:10px}.rw{font-size:16px;padding:7px}.info .pr{font-size:56px}.dots button{height:28px}#host{height:70vh}}
+ .ly{grid-template-columns:minmax(0,1fr) 310px;padding-top:60px}.ly.has{row-gap:12px}.ly.has .card{grid-column:2;grid-row:1/3}.wal{justify-self:start}.card{padding:16px}.card svg{width:90px}.card dd{font-size:24px}.st{margin-block:10px}.rw{font-size:16px;padding:7px}.info .pr{font-size:56px}.dots button{height:28px}#host{height:70vh}}
 @media(min-width:901px){[dir=ltr] .hi .w{flex-direction:row-reverse}[dir=ltr] .hi h1{max-width:16em}}h2{text-wrap:balance}
 [dir=ltr] .word{letter-spacing:-.02em}[dir=ltr] h2{letter-spacing:-.015em}[dir=ltr] body{line-height:1.6}
 @media(prefers-reduced-motion:reduce){.js .rv{clip-path:none;transform:none;transition:none}}
@@ -199,9 +211,10 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pad
 </div></section>
 
 <section id="loyal"><div class="pin">
- <div class="cntbig" id="big" aria-hidden="true">0</div>
- <div class="w ly"><div><h2>أربعة أكواب ومكافأة</h2><p>بطاقة ولاء منفرد في جوالك. كل كوب ينختم، ومع الرابع توصلك المكافأة.</p></div>
- <div class="card" id="cardx"><div class="t"><svg viewBox="0 0 566 262" aria-hidden="true"><use href="#lg"/></svg><dl><dt>الأختام</dt><dd class="num" id="cn">0/4</dd></dl></div><div class="st" id="st"></div><div class="rw" id="rw">مكافأتك جاهزة</div></div></div>
+ <div class="rays" id="rays" aria-hidden="true"></div><div class="cntbig" id="big" aria-hidden="true">0</div><div class="bk" id="bk" aria-hidden="true"></div>
+ <div class="w ly"><div><div class="hh"><h2>أربعة أكواب ومكافأة</h2><div class="b4" aria-hidden="true"><img id="b4i" alt=""><b id="b4">0</b></div></div><p>بطاقة ولاء منفرد في جوالك. كل كوب ينختم، ومع الرابع توصلك المكافأة.</p></div>
+ <div class="card" id="cardx"><div class="t"><svg viewBox="0 0 566 262" aria-hidden="true"><use href="#lg"/></svg><dl><dt>الأختام</dt><dd class="num" id="cn">0/4</dd></dl></div><div class="st" id="st"></div><div class="rw" id="rw">مكافأتك جاهزة</div></div>
+ <a class="wal" id="wal" hidden target="_blank" rel="noopener"><i class="wi"><svg viewBox="0 0 48 38" aria-hidden="true"><rect width="48" height="38" rx="8" fill="#e9e4df"/><path d="M4 9a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8H4z" fill="#4aa8e0"/><path d="M4 14a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8H4z" fill="#ffc22e"/><path d="M4 19a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v8H4z" fill="#4fb96a"/><path d="M4 24a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v3H4z" fill="#f2587c"/><path d="M0 23h15c2 0 2.6 1.200 3.400 2.500C19.500 27.500 21.500 29 24 29s4.500-1.500 5.600-3.500C30.400 24.200 31 23 33 23h15v7a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#d8d1cb"/></svg><svg viewBox="0 0 48 38" aria-hidden="true"><rect x="3" y="1" width="42" height="22" rx="6" fill="#34a853"/><path d="M3 12a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v10H3z" fill="#fbbc04"/><path d="M3 17a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v8H3z" fill="#ea4335"/><path d="M3 17l27 9.500c3 1 5.500.5 8-1.500l7-5.500V31a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z" fill="#4285f4"/></svg></i><span><b>سجّل وخذ بطاقتك</b><small><bdi>Apple Wallet</bdi> أو <bdi>Google Wallet</bdi></small></span></a></div>
 </div></section>
 
 <section class="gear" id="gear"><div class="w"><h2 class="rv">خذ منفرد معك</h2><div class="r" id="gr"></div></div></section>
@@ -4122,9 +4135,14 @@ const bags=[...$('tr').children],bim=bags.map(b=>b.firstElementChild);
 
 const G=[['تمبلر عنابي',163,'munfared-tumbler-burgundy','472A22C0B4F34B'],['تمبلر عاجي',163,'munfared-tumbler-ivory','994A8CEF2B7C47'],['صندوق المشاركة',100,'munfared-sharing-box-صندوق-المشاركة','2e593b2e085a4e'],['تمبلر شوكولاتة',163,'munfared-tumbler-dark-chocolate','B5E1A24199F044'],['تمبلر رمادي',163,'munfared-tumbler','934F0CF20DAE44']];
 $('gr').innerHTML=G.map(([a,p,h,k])=>`<a ${link(h)}>${a}<br>${p} درهم<div class="o"><img src="${IMG[k]}" alt=""></div></a>`).join('');
+$('b4i').src=IMG.lid;$('bk').innerHTML=('<img src="'+IMG.lid+'" alt="">').repeat(4);
 $('st').innerHTML='<div><img class="e" src="'+IMG.open+'" alt=""><img class="f" src="'+IMG.lid+'" alt=""></div>'.repeat(1);
 $('st').innerHTML=$('st').innerHTML.repeat(4);
 const fills=[...document.querySelectorAll('.st .f')];
+
+/* رابط بطاقة الولاء: الزر يظهر لما ينحط الرابط */
+const LOYALTY='https://farahcard.com/business/customer-registration-form/eWD5kYVF7EcJM0k';
+if(LOYALTY){$('wal').href=LOYALTY;$('wal').hidden=false;$('wal').parentElement.classList.add('has')}
 
 /* محرك السكرول */
 let en=false;
@@ -4183,6 +4201,7 @@ const frame=now=>{
   $('cardx').style.transform=`rotateY(${mix(-70,0,a)+px*26+Math.sin(p*9)*5}deg) rotateX(${mix(26,4,a)-py*20}deg) translateY(${mix(140,0,a)}px)`;$('cardx').style.setProperty('--sh',mix(-60,60,seg(p,.1,.95))+'%');
   fills.forEach((e,j)=>{const z=seg(k,j,j+.65),y=1-Math.pow(1-z,3);e.style.opacity=z>0?1:0;e.style.transform=`translateY(${(1-y)*-170}%) rotate(${(1-y)*(j%2?40:-40)}deg)`});
   const m=Math.min(4,c);$('cn').textContent=m+'/4';$('big').textContent=m;$('big').style.transform=`scale(${1+Math.sin((k%1)*Math.PI)*.05})`;
+  if(small){const u=Math.sin((k%1)*Math.PI);$('b4').textContent=m;$('b4').style.transform=`scale(${1+u*.12}) rotate(${u*-5}deg)`;$('b4i').style.transform=`rotate(${12+Math.sin(p*11)*7}deg)`;$('rays').style.transform=`rotate(${p*70}deg)`;[...$('bk').children].forEach((e,j)=>{const z=ease(seg(k,j+.1,j+.8));e.style.transform=`translateY(${(1-z)*(j?130:-190)+Math.sin(p*14+j*2)*5}%) rotate(${[14,-16,17,-6][j]+(1-z)*(j%2?-60:60)}deg)`})}
   const w=seg(p,.82,.93),b=w<1?1-Math.pow(1-w,3)*Math.cos(w*9):1;$('rw').style.transform=`scale(${Math.max(0,b)}) rotate(${(1-w)*-8}deg)`}
  if(near('gear')){const k=thru('gear');[...$('gr').children].forEach((a,i)=>{const z=1-Math.pow(1-seg(k,.12+i*.05,.45+i*.05),3);a.lastElementChild.style.transform=calm?'':`translateY(${(1-z)*70}%) rotate(${(1-z)*(i%2?14:-14)+vel*6}deg)`})}
  if(near('in')){const p=P('in'),o=ease(seg(p,.16,.72));$('cr').style.transform=`scaleX(${mix(1,.17,o)})`;$('cl').style.transform=`scaleX(${mix(1,.17,o)})`;$('room').style.transform=`scale(${mix(1.45,1,ease(seg(p,.1,1)))})`;$('on2').style.transform=`scale(${mix(1,1.5,o)}) translateY(${-ease(seg(p,.14,.4))*vh}px)`;$('cap').style.transform=`translateY(${(1-ease(seg(p,.6,.85)))*110}%)`;$('cap').style.opacity=seg(p,.58,.7)}
@@ -4211,7 +4230,7 @@ const EN={"كوفي منفرد":"Munfared Coffee",
 "أربعة أكواب ومكافأة":"Four cups, one reward",
 "بطاقة ولاء منفرد في جوالك. كل كوب ينختم، ومع الرابع توصلك المكافأة.":"The Munfared loyalty card lives on your phone. Every cup earns a stamp, and the fourth brings your reward.",
 "الأختام":"Stamps",
-"مكافأتك جاهزة":"Your reward is ready",
+"سجّل وخذ بطاقتك":"Get your card","أو":"or","مكافأتك جاهزة":"Your reward is ready",
 "خذ منفرد معك":"Take Munfared with you",
 "منفرد في 40 ثانية":"Munfared in 40 seconds",
 "من حبة البن لين الكوب.":"From the bean to the cup.",
